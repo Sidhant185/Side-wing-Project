@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Committee Audition - VST Cultural Club</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating Navigation -->
+    <nav class="floating-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🎭</span>
+                <span class="logo-text">VST Cultural Club</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#societies" class="nav-link">Societies</a></li>
+                <li><a href="#audition" class="nav-link">Audition</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+            </button>
+        </div>
+        <!-- Mobile Dropdown Menu -->
+        <div class="mobile-menu">
+            <ul class="mobile-nav-links">
+                <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+                <li><a href="index.html#societies" class="mobile-nav-link">Societies</a></li>
+                <li><a href="#audition" class="mobile-nav-link">Audition</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Audition Application Section -->
+    <section id="audition" class="section form-section" style="padding-top: 8rem;">
+        <div class="container">
+            <div class="form-container fade-in-up">
+                <div class="form-header">
+                    <h2 class="section-title text-gradient">Committee Audition Application</h2>
+                    <p class="form-subtitle">Apply for Committee Head positions in your society. Show us your leadership potential!</p>
+                    <!-- Form Progress Indicator -->
+                    <div class="form-progress" id="formProgress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                        </div>
+                        <p class="progress-text"><span id="progressPercent">0</span>% Complete</p>
+                    </div>
+                </div>
+                
+                <!-- Deadline Notice -->
+                <div class="deadline-notice">
+                    <div class="deadline-icon">⏰</div>
+                    <div class="deadline-content">
+                        <h3>Application Deadline</h3>
+                        <p>Applications close on <strong>November 12th, 2025 at 11:59 PM</strong></p>
+                        <div class="countdown-timer" id="countdownTimer">
+                            <span id="days">--</span> days, 
+                            <span id="hours">--</span> hours, 
+                            <span id="minutes">--</span> minutes left
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="messageContainer"></div>
+                
+                <form id="auditionForm">
+                    <!-- Personal Information -->
+                    <fieldset class="form-fieldset">
+                        <legend>Personal Information</legend>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <div class="email-input-wrapper">
+                                <input type="email" id="email" name="email" required placeholder="your.name@vedamsot.org">
+                                <button type="button" class="verify-email-btn" id="verifyEmailBtn" aria-label="Verify email">
+                                    <span class="verify-btn-text">Verify Email</span>
+                                    <span class="verify-btn-loader" style="display: none;">⏳</span>
+                                </button>
+                            </div>
+                            <small class="form-help">
+                                <span class="help-icon">💡</span>
+                                Enter your @vedamsot.org email and click "Verify Email" or press Enter to fetch your registration details
+                            </small>
+                        </div>
+                        
+                        <!-- Auto-populated fields (read-only) -->
+                        <div id="autoFetchedData" class="auto-fetched-section" style="display: none;">
+                            <div class="form-group">
+                                <label for="applicantName">Full Name</label>
+                                <input type="text" id="applicantName" name="applicantName" readonly>
+                                <small class="form-help">Auto-fetched from your registration</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" readonly>
+                                <small class="form-help">Auto-fetched from your registration</small>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Society Selection -->
+                    <fieldset class="form-fieldset" id="societyFieldset" style="display: none;">
+                        <legend>Society Selection</legend>
+                        <div class="society-verification">
+                            <div class="verification-status" id="verificationStatus">
+                                <div class="loading-spinner"></div>
+                                <span>Verifying your society membership...</span>
+                            </div>
+                        </div>
+                        
+                        <div class="society-selection" id="societySelection" style="display: none;">
+                            <p class="selection-instruction">Select the society for which you want to apply for Committee Head position:</p>
+                            <div class="society-radio-group" id="societyRadioGroup">
+                                <!-- Dynamic society options will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <div class="no-membership" id="noMembership" style="display: none;">
+                            <div class="no-membership-content">
+                                <div class="no-membership-icon">❌</div>
+                                <h3>No Society Membership Found</h3>
+                                <p>You need to be a member of at least one society to apply for Committee Head position.</p>
+                                <a href="index.html#societies" class="btn btn-primary">Explore Societies</a>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Experience Section -->
+                    <fieldset class="form-fieldset" id="experienceFieldset" style="display: none;">
+                        <legend>Your Experience & Vision</legend>
+                        
+                        <div class="form-group">
+                            <label for="experienceMessage">Share your experience and vision for the society *</label>
+                            <textarea id="experienceMessage" name="experienceMessage" rows="8" required 
+                                placeholder="Tell us about your experience in this society, your leadership qualities, and your vision for the society's future. Be specific and detailed."></textarea>
+                            <div class="character-counter">
+                                <span id="charCount">0</span> / 1000 characters
+                            </div>
+                            <small class="form-help">Minimum 100 words, maximum 1000 characters. Be specific about your experience and leadership qualities.</small>
+                        </div>
+                    </fieldset>
+
+                    <!-- Submit Section -->
+                    <div class="form-submit-section" id="submitSection" style="display: none;">
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <span id="submitText">Submit Application</span>
+                            <span id="submitLoader" style="display: none;">⏳ Submitting...</span>
+                        </button>
+                        <p class="submit-note">By submitting, you confirm that all information provided is accurate and you understand the responsibilities of a Committee Head position.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="footer-logo-icon">🎭</span>
+                        <span>VST Cultural Club</span>
+                    </div>
+                    <p>Unleash your creativity and join our vibrant cultural community. Discover your passion through our diverse societies.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Facebook">📘</a>
+                        <a href="#" class="social-link" aria-label="Instagram">📷</a>
+                        <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+                        <a href="#" class="social-link" aria-label="YouTube">📺</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Our Societies</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html#societies">💃 Rhythmix</a></li>
+                        <li><a href="index.html#societies">🎵 Vibraag</a></li>
+                        <li><a href="index.html#societies">🎬 CINEVERSE</a></li>
+                        <li><a href="index.html#societies">🎨 Canvasion</a></li>
+                        <li><a href="index.html#societies">📝 WORDSMITHS</a></li>
+                        <li><a href="index.html#societies">🗣️ Thinkspire</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">🏠 Home</a></li>
+                        <li><a href="index.html#societies">🎭 Societies</a></li>
+                        <li><a href="#audition">🎯 Audition</a></li>
+                        <li><a href="login.html">🔐 Admin Login</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>📍 VST Cultural Club<br>
+                    Vedam School of Technology</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 VST Cultural Club. All rights reserved. | Made with ❤️ for the cultural community</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" aria-label="Back to top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 14L12 9L17 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <script>
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            
+            if (mobileMenuToggle && mobileMenu) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('active');
+                    mobileMenuToggle.classList.toggle('active');
+                });
+                
+                const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+                mobileNavLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        mobileMenu.classList.remove('active');
+                        mobileMenuToggle.classList.remove('active');
+                    });
+                });
+            }
+            
+            // Back to top button functionality
+            const backToTopButton = document.querySelector('.back-to-top');
+            
+            if (backToTopButton) {
+                window.addEventListener('scroll', function() {
+                    if (window.pageYOffset > 300) {
+                        backToTopButton.classList.add('visible');
+                    } else {
+                        backToTopButton.classList.remove('visible');
+                    }
+                });
+                
+                backToTopButton.addEventListener('click', function() {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+        });
+    </script>
+
+    <script type="module">
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAwnDJOEuoerTa_uW0bX8_253hvEjn3Qu4",
+            authDomain: "society-cultural-club.firebaseapp.com",
+            projectId: "society-cultural-club",
+            storageBucket: "society-cultural-club.firebasestorage.app",
+            messagingSenderId: "25408773913",
+            appId: "1:25408773913:web:2a319f3e52e59c12e4ef88",
+            measurementId: "G-970NX6S9PZ"
+        };
+
+        // Initialize Firebase
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Society mapping for display names
+        const societyNames = {
+            'DanceSociety': { name: 'Rhythmix', icon: '💃' },
+            'MusicSociety': { name: 'Vibraag', icon: '🎵' },
+            'MediaAndEditing': { name: 'CINEVERSE', icon: '🎬' },
+            'ArtAndLiterature': { name: 'Canvasion', icon: '🎨' },
+            'FilmAndMedia': { name: 'WORDSMITHS', icon: '📝' },
+            'Debate': { name: 'Thinkspire', icon: '🗣️' }
+        };
+
+        // Application deadline: November 12th, 2025 at 11:59 PM (end of day)
+        const applicationDeadline = new Date('2025-11-12T23:59:59');
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🎯 Audition application page loaded');
+            
+            const auditionForm = document.getElementById('auditionForm');
+            const messageContainer = document.getElementById('messageContainer');
+            const emailInput = document.getElementById('email');
+            const phoneInput = document.getElementById('phone');
+            const experienceMessage = document.getElementById('experienceMessage');
+            const charCount = document.getElementById('charCount');
+            const submitBtn = document.getElementById('submitBtn');
+            const submitText = document.getElementById('submitText');
+            const submitLoader = document.getElementById('submitLoader');
+            
+            // Set initial state for hidden sections (only if they exist and are hidden)
+            const hiddenSections = [
+                document.getElementById('societyFieldset'),
+                document.getElementById('experienceFieldset'),
+                document.getElementById('submitSection')
+            ];
+            hiddenSections.forEach(section => {
+                if (section) {
+                    const computedStyle = window.getComputedStyle(section);
+                    if (computedStyle.display === 'none') {
+                        // Store original display value for later restoration
+                        section.dataset.originalDisplay = 'none';
+                    }
+                }
+            });
+
+            // Check if application deadline has passed
+            function checkDeadline() {
+                const now = new Date();
+                if (now > applicationDeadline) {
+                    document.querySelector('.form-container').innerHTML = `
+                        <div class="deadline-passed">
+                            <div class="deadline-icon">⏰</div>
+                            <h2>Application Period Closed</h2>
+                            <p>The application deadline for Committee Head positions has passed.</p>
+                            <p>Applications closed on November 12th, 2025 at 11:59 PM.</p>
+                            <a href="index.html" class="btn btn-primary">Return to Home</a>
+                        </div>
+                    `;
+                    return false;
+                }
+                return true;
+            }
+
+            // Initialize countdown timer
+            function initCountdown() {
+                const countdownElement = document.getElementById('countdownTimer');
+                if (!countdownElement) return;
+
+                function updateCountdown() {
+                    const now = new Date();
+                    const timeLeft = applicationDeadline - now;
+
+                    if (timeLeft <= 0) {
+                        countdownElement.innerHTML = 'Application period has ended';
+                        return;
+                    }
+
+                    const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+
+                    document.getElementById('days').textContent = days;
+                    document.getElementById('hours').textContent = hours;
+                    document.getElementById('minutes').textContent = minutes;
+                }
+
+                updateCountdown();
+                setInterval(updateCountdown, 60000); // Update every minute
+            }
+
+            // Phone number formatting
+            phoneInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 10) {
+                    value = value.substring(0, 10);
+                }
+                e.target.value = value;
+            });
+
+            // Domain validation - only vedamsot.org emails allowed
+            function validateDomain(email) {
+                return email.endsWith('@vedamsot.org');
+            }
+
+            // Check if application already exists for this email
+            async function checkExistingApplication(email) {
+                try {
+                    const applicationsRef = collection(db, 'Applications');
+                    const q = query(applicationsRef, where('email', '==', email));
+                    const querySnapshot = await getDocs(q);
+                    return !querySnapshot.empty;
+                } catch (error) {
+                    console.error('❌ Error checking existing application:', error);
+                    return false; // Allow if check fails
+                }
+            }
+
+            // Fetch user data from registrations
+            async function fetchUserData(email) {
+                try {
+                    console.log('🔍 Fetching user data for:', email);
+                    
+                    const registrationsRef = collection(db, 'registrations');
+                    const q = query(registrationsRef, where('email', '==', email));
+                    const querySnapshot = await getDocs(q);
+                    
+                    if (!querySnapshot.empty) {
+                        const userData = querySnapshot.docs[0].data();
+                        console.log('✅ User data found:', userData);
+                        
+                        // Auto-populate form fields
+                        document.getElementById('applicantName').value = `${userData.firstName} ${userData.lastName}`;
+                        document.getElementById('phone').value = userData.phone || '';
+                        
+                        // Show auto-fetched data section
+                        document.getElementById('autoFetchedData').style.display = 'block';
+                        
+                        // Show success message
+                        const verificationStatus = document.getElementById('verificationStatus');
+                        verificationStatus.style.display = 'flex';
+                        verificationStatus.innerHTML = `
+                            <div class="success-icon">✅</div>
+                            <span>Registration details auto-fetched successfully</span>
+                        `;
+                        
+                        return userData;
+                    } else {
+                        console.log('❌ No registration found for email:', email);
+                        const verificationStatus = document.getElementById('verificationStatus');
+                        const autoFetchedData = document.getElementById('autoFetchedData');
+                        
+                        autoFetchedData.style.display = 'none';
+                        verificationStatus.style.display = 'flex';
+                        verificationStatus.innerHTML = `
+                            <div class="error-icon">❌</div>
+                            <span>No registration found with this email. Please register first.</span>
+                        `;
+                        return null;
+                    }
+                } catch (error) {
+                    console.error('❌ Error fetching user data:', error);
+                    const verificationStatus = document.getElementById('verificationStatus');
+                    const autoFetchedData = document.getElementById('autoFetchedData');
+                    
+                    autoFetchedData.style.display = 'none';
+                    verificationStatus.style.display = 'flex';
+                    verificationStatus.innerHTML = `
+                        <div class="error-icon">❌</div>
+                        <span>Error fetching registration details. Please try again.</span>
+                    `;
+                    return null;
+                }
+            }
+
+
+            // Character counter for experience message
+            experienceMessage.addEventListener('input', function() {
+                const length = this.value.length;
+                const maxLength = 1000;
+                charCount.textContent = length;
+                
+                if (length > maxLength) {
+                    this.value = this.value.substring(0, maxLength);
+                    charCount.textContent = maxLength;
+                }
+                
+                // Get character counter element (it might not exist initially)
+                const characterCounter = document.querySelector('.character-counter');
+                if (characterCounter) {
+                    // Calculate progress percentage
+                    const progress = Math.min((length / maxLength) * 100, 100);
+                    characterCounter.style.setProperty('--progress-width', progress + '%');
+                    characterCounter.setAttribute('data-progress', progress);
+                    
+                    // Update character counter color and state
+                    if (length < 100) {
+                        charCount.style.color = 'var(--error)';
+                        characterCounter.setAttribute('data-state', 'low');
+                    } else if (length < 200) {
+                        charCount.style.color = 'var(--warning)';
+                        characterCounter.setAttribute('data-state', 'medium');
+                    } else if (length < maxLength) {
+                        charCount.style.color = 'var(--success)';
+                        characterCounter.setAttribute('data-state', 'good');
+                    } else {
+                        charCount.style.color = 'var(--primary)';
+                        characterCounter.setAttribute('data-state', 'max');
+                    }
+                } else {
+                    // Fallback if character counter element doesn't exist
+                    if (length < 100) {
+                        charCount.style.color = 'var(--error)';
+                    } else if (length < 200) {
+                        charCount.style.color = 'var(--warning)';
+                    } else {
+                        charCount.style.color = 'var(--success)';
+                    }
+                }
+            });
+
+            // Real-time validation feedback
+            function addFieldValidation() {
+                // Name validation
+                document.getElementById('applicantName').addEventListener('blur', function() {
+                    const name = this.value.trim();
+                    if (name && name.length < 2) {
+                        showFieldError(this, 'Name must be at least 2 characters long');
+                    } else {
+                        clearFieldError(this);
+                    }
+                });
+
+                // Email validation
+                document.getElementById('email').addEventListener('blur', function() {
+                    const email = this.value.trim();
+                    if (email) {
+                        if (!validateDomain(email)) {
+                            showFieldError(this, 'Only @vedamsot.org emails are allowed');
+                        } else {
+                            clearFieldError(this);
+                        }
+                    }
+                });
+
+                // Phone validation
+                document.getElementById('phone').addEventListener('blur', function() {
+                    const phone = this.value.trim();
+                    if (phone && !/^[0-9]{10}$/.test(phone)) {
+                        showFieldError(this, 'Please enter a valid 10-digit phone number');
+                    } else {
+                        clearFieldError(this);
+                    }
+                });
+
+                // Experience message validation
+                document.getElementById('experienceMessage').addEventListener('blur', function() {
+                    const message = this.value.trim();
+                    if (message && message.length < 100) {
+                        showFieldError(this, 'Experience message must be at least 100 characters');
+                    } else {
+                        clearFieldError(this);
+                    }
+                });
+            }
+
+            // Show field-specific error
+            function showFieldError(field, message) {
+                clearFieldError(field);
+                
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'field-error';
+                errorDiv.textContent = message;
+                
+                field.parentNode.appendChild(errorDiv);
+                field.classList.add('has-error');
+            }
+
+            // Clear field-specific error
+            function clearFieldError(field) {
+                const existingError = field.parentNode.querySelector('.field-error');
+                if (existingError) {
+                    existingError.remove();
+                }
+                field.classList.remove('has-error');
+            }
+
+            // Initialize field validation
+            addFieldValidation();
+
+            // Get verify button elements
+            const verifyEmailBtn = document.getElementById('verifyEmailBtn');
+            const verifyBtnText = verifyEmailBtn.querySelector('.verify-btn-text');
+            const verifyBtnLoader = verifyEmailBtn.querySelector('.verify-btn-loader');
+            let isVerifying = false;
+
+            // Set loading state for verify button
+            function setVerifyButtonLoading(loading) {
+                isVerifying = loading;
+                if (loading) {
+                    verifyEmailBtn.disabled = true;
+                    verifyBtnText.style.display = 'none';
+                    verifyBtnLoader.style.display = 'inline';
+                    verifyEmailBtn.classList.add('loading');
+                } else {
+                    verifyEmailBtn.disabled = false;
+                    verifyBtnText.style.display = 'inline';
+                    verifyBtnLoader.style.display = 'none';
+                    verifyEmailBtn.classList.remove('loading');
+                }
+            }
+
+            // Email verification function (reusable)
+            async function verifyAndFetchEmailData() {
+                const email = emailInput.value.trim();
+                if (!email) {
+                    showMessage('Please enter your email address', 'warning');
+                    return;
+                }
+
+                if (isVerifying) return; // Prevent multiple simultaneous verifications
+
+                console.log('🔍 Verifying email and fetching user data:', email);
+                setVerifyButtonLoading(true);
+
+                try {
+                    // Check domain validation first
+                    if (!validateDomain(email)) {
+                        const verificationStatus = document.getElementById('verificationStatus');
+                        const societyFieldset = document.getElementById('societyFieldset');
+                        const autoFetchedData = document.getElementById('autoFetchedData');
+                        
+                        societyFieldset.style.display = 'block';
+                        autoFetchedData.style.display = 'none';
+                        verificationStatus.style.display = 'flex';
+                        verificationStatus.innerHTML = `
+                            <div class="error-icon">❌</div>
+                            <span>Only @vedamsot.org emails are allowed</span>
+                        `;
+                        setVerifyButtonLoading(false);
+                        return;
+                    }
+
+                    // Check if application already exists for this email
+                    const hasExistingApplication = await checkExistingApplication(email);
+                    if (hasExistingApplication) {
+                        const verificationStatus = document.getElementById('verificationStatus');
+                        const societyFieldset = document.getElementById('societyFieldset');
+                        const autoFetchedData = document.getElementById('autoFetchedData');
+                        
+                        societyFieldset.style.display = 'block';
+                        autoFetchedData.style.display = 'none';
+                        verificationStatus.style.display = 'flex';
+                        verificationStatus.innerHTML = `
+                            <div class="error-icon">❌</div>
+                            <span>An application has already been submitted with this email address</span>
+                        `;
+                        setVerifyButtonLoading(false);
+                        return;
+                    }
+
+                    // Auto-fetch user data from registrations
+                    await fetchUserData(email);
+                    
+                    // Show verification status
+                    const verificationStatus = document.getElementById('verificationStatus');
+                    const societySelection = document.getElementById('societySelection');
+                    const noMembership = document.getElementById('noMembership');
+                    const societyFieldset = document.getElementById('societyFieldset');
+                    
+                    verificationStatus.style.display = 'flex';
+                    societySelection.style.display = 'none';
+                    noMembership.style.display = 'none';
+                    
+                    if (societyFieldset) {
+                        societyFieldset.style.display = 'block';
+                        // Reset for animation if needed
+                        setTimeout(() => {
+                            societyFieldset.classList.add('animate-in');
+                        }, 50);
+                    }
+
+                    // Check registrations collection for this email
+                    const registrationsRef = collection(db, 'registrations');
+                    const q = query(registrationsRef, where('email', '==', email));
+                    const querySnapshot = await getDocs(q);
+                    
+                    console.log('🔍 Checking registrations collection for email:', email);
+                    console.log('🔍 Query snapshot size:', querySnapshot.size);
+
+                    if (!querySnapshot.empty) {
+                        // User is registered, get their societies
+                        const registrationData = querySnapshot.docs[0].data();
+                        const userSocieties = registrationData.societies || [];
+                        
+                        console.log('🔍 Found registration with societies:', userSocieties);
+                        console.log('🔍 Registration data:', registrationData);
+
+                        if (userSocieties.length > 0) {
+                            // User is a member of at least one society
+                            verificationStatus.innerHTML = `
+                                <div class="success-icon">✅</div>
+                                <span>Registration details verified</span>
+                            `;
+                            
+                            // Show society selection
+                            const radioGroup = document.getElementById('societyRadioGroup');
+                            radioGroup.innerHTML = userSocieties.map(societyId => {
+                                const society = societyNames[societyId];
+                                return `
+                                    <label class="society-radio-item">
+                                        <input type="radio" name="selectedSociety" value="${societyId}" required>
+                                        <div class="society-radio-content">
+                                            <div class="society-radio-icon">${society.icon}</div>
+                                            <div class="society-radio-info">
+                                                <h4>${society.name}</h4>
+                                                <p>Apply for Committee Head position</p>
+                                            </div>
+                                        </div>
+                                    </label>
+                                `;
+                            }).join('');
+                            
+                            societySelection.style.display = 'block';
+                            
+                            // Show experience section with animation
+                            const experienceFieldset = document.getElementById('experienceFieldset');
+                            const submitSection = document.getElementById('submitSection');
+                            
+                            if (experienceFieldset) {
+                                experienceFieldset.style.display = 'block';
+                                // Reset opacity and transform for animation
+                                experienceFieldset.style.opacity = '0';
+                                experienceFieldset.style.transform = 'translateY(20px)';
+                            }
+                            
+                            if (submitSection) {
+                                submitSection.style.display = 'block';
+                                // Reset opacity and transform for animation
+                                submitSection.style.opacity = '0';
+                                submitSection.style.transform = 'translateY(20px)';
+                            }
+                            
+                            // Trigger animations after a brief delay to ensure display is set
+                            setTimeout(() => {
+                                if (experienceFieldset) {
+                                    experienceFieldset.classList.add('animate-in');
+                                }
+                                if (submitSection) {
+                                    submitSection.classList.add('animate-in');
+                                }
+                                // Update progress after sections are shown
+                                updateFormProgress();
+                            }, 50);
+                            
+                        } else {
+                            // User is registered but has no societies
+                            verificationStatus.innerHTML = `
+                                <div class="error-icon">❌</div>
+                                <span>No society membership found</span>
+                            `;
+                            noMembership.style.display = 'block';
+                        }
+                        
+                    } else {
+                        // User is not registered
+                        console.log('🔍 No registration found for email:', email);
+                        verificationStatus.innerHTML = `
+                            <div class="error-icon">❌</div>
+                            <span>No registration found with this email</span>
+                        `;
+                        noMembership.style.display = 'block';
+                    }
+                    
+                } catch (error) {
+                    console.error('❌ Error verifying email:', error);
+                    const verificationStatus = document.getElementById('verificationStatus');
+                    if (verificationStatus) {
+                        verificationStatus.innerHTML = `
+                            <div class="error-icon">❌</div>
+                            <span>Error verifying membership. Please try again.</span>
+                        `;
+                    }
+                    showMessage('Error verifying email. Please try again.', 'error');
+                } finally {
+                    setVerifyButtonLoading(false);
+                }
+            }
+
+            // Verify button click handler
+            verifyEmailBtn.addEventListener('click', verifyAndFetchEmailData);
+
+            // Enter key handler for email input
+            emailInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    verifyAndFetchEmailData();
+                }
+            });
+
+            // Auto-trigger verification when valid email format is detected (debounced)
+            let autoVerifyTimeout;
+            emailInput.addEventListener('input', function() {
+                const email = this.value.trim();
+                
+                // Clear previous timeout
+                clearTimeout(autoVerifyTimeout);
+                
+                // Check if email looks complete (has @ and ends with .org)
+                if (email.includes('@') && email.endsWith('.org') && validateDomain(email)) {
+                    // Wait 1 second after user stops typing, then auto-verify
+                    autoVerifyTimeout = setTimeout(() => {
+                        if (!isVerifying && emailInput.value.trim() === email) {
+                            verifyAndFetchEmailData();
+                        }
+                    }, 1000);
+                }
+            });
+
+            // Keep blur handler for backward compatibility
+            emailInput.addEventListener('blur', async function() {
+                const email = this.value.trim();
+                if (!email || isVerifying) return;
+                
+                // Only auto-verify on blur if email is valid and user hasn't clicked verify button
+                if (validateDomain(email)) {
+                    // Small delay to allow verify button click to register first
+                    setTimeout(() => {
+                        if (!isVerifying) {
+                            verifyAndFetchEmailData();
+                        }
+                    }, 100);
+                }
+            });
+
+            // Show message function
+            function showMessage(message, type) {
+                // Create enhanced message with better styling
+                const iconMap = {
+                    'success': '✅',
+                    'error': '❌', 
+                    'warning': '⚠️',
+                    'info': 'ℹ️'
+                };
+                
+                const titleMap = {
+                    'success': 'Success!',
+                    'error': 'Please Fix These Issues',
+                    'warning': 'Warning',
+                    'info': 'Information'
+                };
+                
+                messageContainer.innerHTML = `
+                    <div class="message ${type} enhanced-message">
+                        <div class="message-icon">
+                            ${iconMap[type] || 'ℹ️'}
+                        </div>
+                        <div class="message-content">
+                            <div class="message-title">${titleMap[type] || 'Information'}</div>
+                            <div class="message-text">${message}</div>
+                        </div>
+                        <button class="message-close" onclick="this.parentElement.parentElement.style.display='none'">×</button>
+                    </div>
+                `;
+                messageContainer.scrollIntoView({ behavior: 'smooth' });
+                
+                // Auto-hide success messages after 5 seconds
+                if (type === 'success') {
+                    setTimeout(() => {
+                        messageContainer.style.display = 'none';
+                    }, 5000);
+                }
+            }
+
+            // Show validation popup with specific field errors
+            function showValidationPopup(errors) {
+                const errorList = errors.map(error => `<li>${error}</li>`).join('');
+                
+                showMessage(`
+                    <div class="validation-errors">
+                        <p><strong>Please correct the following issues:</strong></p>
+                        <ul>${errorList}</ul>
+                    </div>
+                `, 'error');
+            }
+
+            // Set loading state
+            function setLoading(loading) {
+                if (loading) {
+                    submitBtn.disabled = true;
+                    submitText.style.display = 'none';
+                    submitLoader.style.display = 'inline';
+                } else {
+                    submitBtn.disabled = false;
+                    submitText.style.display = 'inline';
+                    submitLoader.style.display = 'none';
+                }
+            }
+
+            // Validate form data
+            async function validateForm(formData) {
+                const errors = [];
+                
+                if (!formData.applicantName.trim()) {
+                    errors.push('Full name is required - please ensure your email is registered');
+                }
+                
+                if (!formData.email.trim()) {
+                    errors.push('Email is required');
+                } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+                    errors.push('Please enter a valid email address');
+                } else if (!validateDomain(formData.email)) {
+                    errors.push('Only @vedamsot.org emails are allowed');
+                }
+                
+                if (!formData.phone.trim()) {
+                    errors.push('Phone number is required - please ensure your email is registered');
+                } else if (!/^[0-9]{10}$/.test(formData.phone)) {
+                    errors.push('Please enter a valid 10-digit phone number');
+                }
+                
+                if (!formData.selectedSociety) {
+                    errors.push('Please select a society');
+                }
+                
+                if (!formData.experienceMessage.trim()) {
+                    errors.push('Experience message is required');
+                } else if (formData.experienceMessage.trim().length < 100) {
+                    errors.push('Experience message must be at least 100 characters');
+                } else if (formData.experienceMessage.trim().length > 1000) {
+                    errors.push('Experience message must not exceed 1000 characters');
+                }
+                
+                // Check for existing application
+                if (formData.email.trim()) {
+                    const hasExistingApplication = await checkExistingApplication(formData.email);
+                    if (hasExistingApplication) {
+                        errors.push('An application has already been submitted with this email address');
+                    }
+                }
+                
+                return errors;
+            }
+
+            // Handle form submission
+            auditionForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                console.log('🎯 Audition form submitted');
+                
+                // Check deadline
+                if (!checkDeadline()) return;
+                
+                const formData = {
+                    applicantName: document.getElementById('applicantName').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    selectedSociety: document.querySelector('input[name="selectedSociety"]:checked')?.value,
+                    experienceMessage: document.getElementById('experienceMessage').value.trim()
+                };
+                
+                console.log('🎯 Form data:', formData);
+                
+                setLoading(true);
+                
+                try {
+                    // Validate form
+                    const errors = await validateForm(formData);
+                    if (errors.length > 0) {
+                        console.log('❌ Validation errors:', errors);
+                        showValidationPopup(errors);
+                        return;
+                    }
+                    
+                    console.log('✅ Form validation passed');
+                    
+                    // Create application data
+                    const applicationData = {
+                        applicantName: formData.applicantName,
+                        email: formData.email,
+                        phone: formData.phone,
+                        selectedSociety: formData.selectedSociety,
+                        experienceMessage: formData.experienceMessage,
+                        applicationDate: serverTimestamp(),
+                        status: 'pending'
+                    };
+                    
+                    console.log('🎯 Creating application:', applicationData);
+                    
+                    // Add to Applications collection
+                    const applicationRef = await addDoc(collection(db, 'Applications'), applicationData);
+                    console.log('✅ Application submitted with ID:', applicationRef.id);
+                    
+                    // Clear draft on successful submission
+                    localStorage.removeItem('auditionFormDraft');
+                    
+                    // Show success message
+                    const societyName = societyNames[formData.selectedSociety]?.name || formData.selectedSociety;
+                    showMessage(
+                        `🎉 Application Submitted Successfully!<br><br>
+                        <strong>Thank you for applying!</strong><br><br>
+                        <strong>Society:</strong> ${societyName}<br>
+                        <strong>Application ID:</strong> ${applicationRef.id}<br><br>
+                        <small>We'll review your application and get back to you soon.</small>`,
+                        'success'
+                    );
+                    
+                    // Reset form
+                    console.log('🔄 Resetting form...');
+                    auditionForm.reset();
+                    
+                    // Reset character counter
+                    if (charCount) {
+                        charCount.textContent = '0';
+                        charCount.style.color = 'var(--gray-500)';
+                    }
+                    const characterCounter = document.querySelector('.character-counter');
+                    if (characterCounter) {
+                        characterCounter.style.setProperty('--progress-width', '0%');
+                        characterCounter.removeAttribute('data-state');
+                        characterCounter.removeAttribute('data-progress');
+                    }
+                    
+                    // Hide sections and remove animation classes
+                    const sectionsToHide = [
+                        document.getElementById('societyFieldset'),
+                        document.getElementById('experienceFieldset'),
+                        document.getElementById('submitSection'),
+                        document.getElementById('autoFetchedData')
+                    ];
+                    sectionsToHide.forEach(section => {
+                        if (section) {
+                            section.style.display = 'none';
+                            section.classList.remove('animate-in');
+                            section.style.opacity = '';
+                            section.style.transform = '';
+                        }
+                    });
+                    
+                    // Reset progress bar
+                    updateFormProgress();
+                    
+                    // Scroll to top
+                    console.log('⬆️ Scrolling to top...');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    
+                    console.log('✅ Application completed successfully');
+                    
+                } catch (error) {
+                    console.error('❌ Application error:', error);
+                    
+                    let errorMessage = 'Application failed. Please try again.';
+                    
+                    if (error.code === 'permission-denied') {
+                        errorMessage = 'Database access denied. Please contact support.';
+                    } else if (error.code === 'unavailable') {
+                        errorMessage = 'Service temporarily unavailable. Please try again later.';
+                    }
+                    
+                    showMessage(errorMessage, 'error');
+                } finally {
+                    setLoading(false);
+                }
+            });
+
+            // Form progress tracking
+            function updateFormProgress() {
+                const progressBar = document.getElementById('formProgress');
+                const progressFill = document.getElementById('progressFill');
+                const progressPercent = document.getElementById('progressPercent');
+                
+                if (!progressBar || !progressFill || !progressPercent) return;
+                
+                let progress = 0;
+                const totalSteps = 4; // Email, Society, Experience, Ready to submit
+                
+                // Check each step
+                if (emailInput.value.trim() && validateDomain(emailInput.value.trim())) {
+                    progress += 25;
+                }
+                if (document.querySelector('input[name="selectedSociety"]:checked')) {
+                    progress += 25;
+                }
+                if (experienceMessage.value.trim().length >= 100) {
+                    progress += 25;
+                }
+                if (document.getElementById('submitSection').style.display !== 'none') {
+                    progress += 25;
+                }
+                
+                if (progress > 0) {
+                    progressBar.style.display = 'block';
+                    progressFill.style.width = progress + '%';
+                    progressPercent.textContent = progress;
+                } else {
+                    progressBar.style.display = 'none';
+                }
+            }
+            
+            // Auto-save draft to localStorage
+            function saveDraft() {
+                const draft = {
+                    email: emailInput.value.trim(),
+                    experienceMessage: experienceMessage.value.trim(),
+                    selectedSociety: document.querySelector('input[name="selectedSociety"]:checked')?.value || null,
+                    timestamp: new Date().toISOString()
+                };
+                
+                if (draft.email || draft.experienceMessage) {
+                    localStorage.setItem('auditionFormDraft', JSON.stringify(draft));
+                    console.log('💾 Draft saved');
+                }
+            }
+            
+            // Load draft from localStorage
+            function loadDraft() {
+                try {
+                    const draftData = localStorage.getItem('auditionFormDraft');
+                    if (draftData) {
+                        const draft = JSON.parse(draftData);
+                        const draftAge = new Date() - new Date(draft.timestamp);
+                        const daysOld = draftAge / (1000 * 60 * 60 * 24);
+                        
+                        // Only load draft if it's less than 7 days old
+                        if (daysOld < 7) {
+                            if (draft.email && !emailInput.value) {
+                                emailInput.value = draft.email;
+                                // Trigger blur event to fetch user data
+                                emailInput.dispatchEvent(new Event('blur'));
+                            }
+                            if (draft.experienceMessage && !experienceMessage.value) {
+                                experienceMessage.value = draft.experienceMessage;
+                                experienceMessage.dispatchEvent(new Event('input'));
+                            }
+                            if (draft.selectedSociety) {
+                                // Wait a bit for society options to load, then select
+                                setTimeout(() => {
+                                    const radio = document.querySelector(`input[name="selectedSociety"][value="${draft.selectedSociety}"]`);
+                                    if (radio) {
+                                        radio.checked = true;
+                                    }
+                                }, 1000);
+                            }
+                            console.log('📂 Draft loaded');
+                        } else {
+                            localStorage.removeItem('auditionFormDraft');
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error loading draft:', error);
+                }
+            }
+            
+            // Auto-save on input (debounced)
+            let saveTimeout;
+            function debouncedSave() {
+                clearTimeout(saveTimeout);
+                saveTimeout = setTimeout(() => {
+                    saveDraft();
+                    updateFormProgress();
+                }, 1000);
+            }
+            
+            // Add event listeners for auto-save and progress tracking
+            emailInput.addEventListener('input', debouncedSave);
+            emailInput.addEventListener('blur', () => {
+                updateFormProgress();
+                debouncedSave();
+            });
+            experienceMessage.addEventListener('input', () => {
+                debouncedSave();
+                updateFormProgress();
+            });
+            
+            // Add event listener for society selection to update progress
+            document.addEventListener('change', function(e) {
+                if (e.target.name === 'selectedSociety') {
+                    updateFormProgress();
+                    debouncedSave();
+                }
+            });
+            
+            // Initialize page
+            if (checkDeadline()) {
+                initCountdown();
+                loadDraft();
+            }
+
+            console.log('✅ Audition application form initialized');
+        });
+    </script>
+</body>
+</html>

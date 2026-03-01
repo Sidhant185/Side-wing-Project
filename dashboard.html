@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - VST Cultural Club</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Dashboard Header -->
+        <header class="dashboard-header">
+            <div class="dashboard-nav">
+                <div class="nav-brand">
+                    <div class="brand-icon">🎭</div>
+                    <div class="brand-content">
+                        <h1 class="dashboard-title">Cultural Club Admin</h1>
+                        <p class="dashboard-subtitle">Management Dashboard</p>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <div class="user-info">
+                        <div class="user-avatar">👤</div>
+                        <div class="user-details">
+                            <span id="welcomeText" class="user-name">Welcome, Admin</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+                    <button id="logoutButton" class="logout-button">
+                        <span class="logout-icon">🚪</span>
+                        <span class="logout-text">Logout</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Dashboard Toggle -->
+            <div class="dashboard-toggle">
+                <div class="toggle-container">
+                    <button id="membersToggle" class="toggle-btn active">
+                        <span class="toggle-icon">👥</span>
+                        <span class="toggle-text">Members</span>
+                    </button>
+                    <button id="applicationsToggle" class="toggle-btn">
+                        <span class="toggle-icon">📝</span>
+                        <span class="toggle-text">Applications</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Members Section -->
+            <div id="membersSection" class="dashboard-section active">
+            <!-- Export Controls -->
+            <div class="society-section export-controls">
+                <div class="society-header">
+                    <h2>📊 Data Export</h2>
+                    <div class="export-actions">
+                        <select id="membersExportFormat" class="export-select">
+                            <option value="csv">CSV Format</option>
+                            <option value="excel">Excel Format</option>
+                            <option value="pdf">PDF Format</option>
+                        </select>
+                        <button id="exportData" class="btn btn-primary">
+                            Export Data
+                    </button>
+                    </div>
+                </div>
+                <div class="export-filters">
+                    <h3>Export Options:</h3>
+                    <div class="filter-grid">
+                        <div class="filter-section">
+                            <h4>Data Fields:</h4>
+                            <label class="filter-item">
+                                <input type="checkbox" id="includeName" checked> Name
+                            </label>
+                            <label class="filter-item">
+                                <input type="checkbox" id="includeEmail" checked> Email
+                            </label>
+                            <label class="filter-item">
+                                <input type="checkbox" id="includePhone" checked> Phone
+                            </label>
+                            <label class="filter-item">
+                                <input type="checkbox" id="includeSocieties" checked> Societies
+                            </label>
+                            <label class="filter-item">
+                                <input type="checkbox" id="includeTimestamp" checked> Registration Date
+                            </label>
+                        </div>
+                        <div class="filter-section">
+                            <h4>Society Selection:</h4>
+                            <div class="society-multi-select">
+                                <label class="filter-item">
+                                    <input type="checkbox" id="selectAllSocieties" checked> Select All Societies
+                                </label>
+                                <div class="society-checkboxes">
+                                    <label class="filter-item">
+                                        <input type="checkbox" name="societyFilter" value="dance" checked> 💃 Rhythmix
+                                    </label>
+                                    <label class="filter-item">
+                                        <input type="checkbox" name="societyFilter" value="music" checked> 🎵 Vibraag
+                                    </label>
+                                    <label class="filter-item">
+                                        <input type="checkbox" name="societyFilter" value="media" checked> 🎬 CINEVERSE
+                                    </label>
+                                    <label class="filter-item">
+                                        <input type="checkbox" name="societyFilter" value="art" checked> 🎨 Canvasion
+                                    </label>
+                                    <label class="filter-item">
+                                        <input type="checkbox" name="societyFilter" value="film" checked> 📝 WORDSMITHS
+                                    </label>
+                                    <label class="filter-item">
+                                        <input type="checkbox" name="societyFilter" value="debate" checked> 🗣️ Thinkspire
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Overview -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalRegistrations">-</div>
+                    <div class="stat-label">Total Members</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeSocieties">6</div>
+                    <div class="stat-label">Active Societies</div>
+                </div>
+            </div>
+
+            <!-- Societies Management -->
+            <div class="society-section">
+                <div class="society-header">
+                    <h2>💃 Rhythmix</h2>
+                    <div class="member-count" id="danceCount">0 members</div>
+                </div>
+                <div class="table-container">
+                    <table class="members-table" id="danceTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Registration Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="danceMembers">
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 2rem; color: var(--gray-500);">
+                        Loading members...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="society-section">
+                <div class="society-header">
+                    <h2>🎵 Vibraag</h2>
+                    <div class="member-count" id="musicCount">0 members</div>
+                </div>
+                <div class="table-container">
+                    <table class="members-table" id="musicTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Registration Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="musicMembers">
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 2rem; color: var(--gray-500);">
+                        Loading members...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="society-section">
+                <div class="society-header">
+                    <h2>🎬 CINEVERSE</h2>
+                    <div class="member-count" id="mediaCount">0 members</div>
+                </div>
+                <div class="table-container">
+                    <table class="members-table" id="mediaTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Registration Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mediaMembers">
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 2rem; color: var(--gray-500);">
+                        Loading members...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="society-section">
+                <div class="society-header">
+                    <h2>🎨 Canvasion</h2>
+                    <div class="member-count" id="artCount">0 members</div>
+                </div>
+                <div class="table-container">
+                    <table class="members-table" id="artTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Registration Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="artMembers">
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 2rem; color: var(--gray-500);">
+                        Loading members...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="society-section">
+                <div class="society-header">
+                    <h2>📝 WORDSMITHS</h2>
+                    <div class="member-count" id="filmCount">0 members</div>
+                </div>
+                <div class="table-container">
+                    <table class="members-table" id="filmTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Registration Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="filmMembers">
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 2rem; color: var(--gray-500);">
+                        Loading members...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="society-section">
+                <div class="society-header">
+                    <h2>🗣️ Thinkspire</h2>
+                    <div class="member-count" id="debateCount">0 members</div>
+                </div>
+                <div class="table-container">
+                    <table class="members-table" id="debateTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Registration Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="debateMembers">
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 2rem; color: var(--gray-500);">
+                        Loading members...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- All Registrations -->
+            <div class="society-section">
+                <div class="society-header">
+                    <h2>📋 All Registrations</h2>
+                    <div class="member-count" id="allRegistrationsCount">0 registrations</div>
+                </div>
+                <div class="table-container">
+                    <table class="members-table" id="allRegistrationsTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Societies</th>
+                                <th>Registration Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allRegistrations">
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 2rem; color: var(--gray-500);">
+                        Loading registrations...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            </div>
+
+            <!-- Applications Section -->
+            <div id="applicationsSection" class="dashboard-section">
+                <!-- Applications Statistics -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalApplications">-</div>
+                        <div class="stat-label">Total Applications</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="pendingApplications">-</div>
+                        <div class="stat-label">Pending Review</div>
+                    </div>
+                </div>
+
+                <!-- Applications Export Controls -->
+                <div class="society-section export-controls">
+                    <div class="society-header">
+                        <h2>📝 Applications Management</h2>
+                        <div class="export-actions">
+                            <select id="applicationsExportFormat" class="export-select">
+                                <option value="csv">CSV Format</option>
+                                <option value="pdf">PDF Format</option>
+                                <option value="excel">Excel Format</option>
+                            </select>
+                            <button id="exportApplications" class="btn btn-primary">
+                                Export Applications
+                            </button>
+                        </div>
+                    </div>
+                    <div class="export-filters">
+                        <h3>Filter Options:</h3>
+                        <div class="filter-grid">
+                            <div class="filter-section">
+                                <h4>Society Filter:</h4>
+                                <select id="societyFilter" class="filter-select">
+                                    <option value="all">All Societies</option>
+                                    <option value="DanceSociety">💃 Rhythmix</option>
+                                    <option value="MusicSociety">🎵 Vibraag</option>
+                                    <option value="MediaAndEditing">🎬 CINEVERSE</option>
+                                    <option value="ArtAndLiterature">🎨 Canvasion</option>
+                                    <option value="FilmAndMedia">📝 WORDSMITHS</option>
+                                    <option value="Debate">🗣️ Thinkspire</option>
+                                </select>
+                            </div>
+                            
+                            <div class="filter-section">
+                                <h4>Status Filter:</h4>
+                                <select id="statusFilter" class="filter-select">
+                                    <option value="all">All Status</option>
+                                    <option value="Applied">Applied</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Shortlisted">Shortlisted</option>
+                                    <option value="Appointed">Appointed</option>
+                                </select>
+                            </div>
+                            
+                            <div class="filter-section">
+                                <h4>Sort By:</h4>
+                                <select id="sortBy" class="filter-select">
+                                    <option value="date">Application Date</option>
+                                    <option value="name">Name</option>
+                                    <option value="society">Society</option>
+                                    <option value="status">Status</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Applications List -->
+                <div class="society-section">
+                    <div class="society-header">
+                        <h2>📋 Applications List</h2>
+                        <div class="member-count" id="applicationsCount">0 applications</div>
+                    </div>
+                    <div class="table-container">
+                        <table class="members-table" id="applicationsTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Society</th>
+                                    <th>Application Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="applicationsList">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; padding: 2rem; color: var(--gray-500);">
+                                        Loading applications...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAwnDJOEuoerTa_uW0bX8_253hvEjn3Qu4",
+            authDomain: "society-cultural-club.firebaseapp.com",
+            projectId: "society-cultural-club",
+            storageBucket: "society-cultural-club.firebasestorage.app",
+            messagingSenderId: "25408773913",
+            appId: "1:25408773913:web:2a319f3e52e59c12e4ef88",
+            measurementId: "G-970NX6S9PZ"
+        };
+
+        // Initialize Firebase
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore, collection, getDocs, query, orderBy, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Society mapping
+        const societies = {
+            'DanceSociety': { name: 'Rhythmix', element: 'dance', icon: '💃' },
+            'MusicSociety': { name: 'Vibraag', element: 'music', icon: '🎵' },
+            'MediaAndEditing': { name: 'CINEVERSE', element: 'media', icon: '🎬' },
+            'ArtAndLiterature': { name: 'Canvasion', element: 'art', icon: '🎨' },
+            'FilmAndMedia': { name: 'WORDSMITHS', element: 'film', icon: '📝' },
+            'Debate': { name: 'Thinkspire', element: 'debate', icon: '🗣️' }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🔐 Dashboard page loaded');
+            
+            const welcomeText = document.getElementById('welcomeText');
+            const logoutButton = document.getElementById('logoutButton');
+            const membersToggle = document.getElementById('membersToggle');
+            const applicationsToggle = document.getElementById('applicationsToggle');
+            const membersSection = document.getElementById('membersSection');
+            const applicationsSection = document.getElementById('applicationsSection');
+            // Test connection button removed
+
+            // Toggle between Members and Applications
+            function toggleDashboard(section) {
+                if (section === 'members') {
+                    membersToggle.classList.add('active');
+                    applicationsToggle.classList.remove('active');
+                    membersSection.classList.add('active');
+                    applicationsSection.classList.remove('active');
+                } else if (section === 'applications') {
+                    applicationsToggle.classList.add('active');
+                    membersToggle.classList.remove('active');
+                    applicationsSection.classList.add('active');
+                    membersSection.classList.remove('active');
+                    // Load applications when switching to applications tab
+                    loadApplications();
+                }
+            }
+
+            // Add toggle event listeners
+            membersToggle.addEventListener('click', () => toggleDashboard('members'));
+            applicationsToggle.addEventListener('click', () => toggleDashboard('applications'));
+
+            // Load dashboard data
+            async function loadDashboardData() {
+                console.log('🔐 Loading dashboard data...');
+                try {
+                    console.log('🔐 Loading registrations...');
+                    // Load all registrations
+                    await loadRegistrations();
+                    
+                    console.log('🔐 Loading society members...');
+                    // Load each society's members
+                    for (const [societyId, societyInfo] of Object.entries(societies)) {
+                        console.log(`🔐 Loading ${societyInfo.name} members...`);
+                        await loadSocietyMembers(societyId, societyInfo);
+                    }
+                    
+                    console.log('🔐 Updating statistics...');
+                    // Update statistics
+                    updateStatistics();
+                    
+                    console.log('✅ Dashboard data loaded successfully');
+                    
+                } catch (error) {
+                    console.error('❌ Error loading dashboard data:', error);
+                }
+            }
+
+            // Load all registrations
+            async function loadRegistrations() {
+                console.log('🔐 Loading registrations from Firestore...');
+                try {
+                    // Check if user is authenticated
+                    const currentUser = auth.currentUser;
+                    if (!currentUser) {
+                        console.error('❌ User not authenticated');
+                        throw new Error('User not authenticated');
+                    }
+                    console.log('✅ User authenticated:', currentUser.email);
+                    
+                    const registrationsRef = collection(db, 'registrations');
+                    console.log('🔐 Registrations collection reference created');
+                    
+                    const registrationsSnapshot = await getDocs(registrationsRef);
+                    console.log('🔐 Registrations snapshot received:', registrationsSnapshot.size, 'documents');
+                    
+                    const registrations = [];
+                    registrationsSnapshot.forEach(doc => {
+                        const data = doc.data();
+                        console.log('🔐 Registration document:', doc.id, data);
+                        registrations.push({ id: doc.id, ...data });
+                    });
+                    
+                    console.log('🔐 Total registrations found:', registrations.length);
+                    
+                    // Sort by timestamp (newest first)
+                    registrations.sort((a, b) => {
+                        const aTime = a.timestamp?.toDate() || new Date(0);
+                        const bTime = b.timestamp?.toDate() || new Date(0);
+                        return bTime - aTime;
+                    });
+                    
+                    // Store registrations globally for export
+                    window.allRegistrations = registrations;
+                    
+                    // Display in table format
+                    displayAllRegistrationsTable(registrations);
+                    
+                } catch (error) {
+                    console.error('❌ Error loading registrations:', error);
+                    console.error('❌ Error details:', {
+                        code: error.code,
+                        message: error.message,
+                        stack: error.stack
+                    });
+                    
+                    let errorMessage = 'Error loading registrations';
+                    if (error.code === 'permission-denied') {
+                        errorMessage = 'Permission denied. Please check Firestore security rules.';
+                    } else if (error.code === 'unavailable') {
+                        errorMessage = 'Firestore is currently unavailable. Please try again.';
+                    } else if (error.message.includes('400')) {
+                        errorMessage = 'Bad request. Please check your Firebase configuration.';
+                    }
+                    
+                    document.getElementById('allRegistrations').innerHTML = 
+                        `<div style="text-align: center; padding: 2rem; color: var(--error);">${errorMessage}</div>`;
+                }
+            }
+
+            // Display registrations
+            function displayRegistrations(registrations) {
+                const container = document.getElementById('allRegistrations');
+                const countElement = document.getElementById('allRegistrationsCount');
+                
+                if (!container || !countElement) {
+                    console.error('❌ Missing registration display elements');
+                    return;
+                }
+                
+                countElement.textContent = `${registrations.length} registrations`;
+                
+                if (registrations.length === 0) {
+                    container.innerHTML = '<div style="text-align: center; padding: 2rem; color: var(--gray-500);">No registrations found</div>';
+                    return;
+                }
+                
+                const html = registrations.map(registration => {
+                    const societiesList = registration.societies?.map(societyId => 
+                        societies[societyId]?.name || societyId
+                    ).join(', ') || 'None';
+                    
+                    const date = registration.timestamp?.toDate()?.toLocaleDateString() || 'Unknown';
+                    
+                    return `
+                        <div class="member-item">
+                            <div class="member-info">
+                                <div class="member-name">${registration.firstName} ${registration.lastName}</div>
+                                <div class="member-email">${registration.email} • ${registration.phone}</div>
+                                <div style="font-size: 0.875rem; color: var(--gray-500); margin-top: 0.25rem;">
+                                    Societies: ${societiesList} • Registered: ${date}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                
+                container.innerHTML = html;
+            }
+
+            // Load society members
+            async function loadSocietyMembers(societyId, societyInfo) {
+                try {
+                    const societyRef = collection(db, societyId);
+                    const societySnapshot = await getDocs(societyRef);
+                    
+                    const members = [];
+                    societySnapshot.forEach(doc => {
+                        members.push({ id: doc.id, ...doc.data() });
+                    });
+                    
+                    // Sort by timestamp (newest first)
+                    members.sort((a, b) => {
+                        const aTime = a.timestamp?.toDate() || new Date(0);
+                        const bTime = b.timestamp?.toDate() || new Date(0);
+                        return bTime - aTime;
+                    });
+                    
+                    displaySocietyMembersTable(societyId, members);
+                    
+                } catch (error) {
+                    console.error(`Error loading ${societyInfo.name} members:`, error);
+                    const container = document.getElementById(`${societyInfo.element}Members`);
+                    if (container) {
+                        container.innerHTML = 
+                            '<div style="text-align: center; padding: 2rem; color: var(--error);">Error loading members</div>';
+                    }
+                }
+            }
+
+            // Old displaySocietyMembers function removed - using displaySocietyMembersTable instead
+
+            // Load applications
+            async function loadApplications() {
+                console.log('📝 Loading applications...');
+                try {
+                    const applicationsRef = collection(db, 'Applications');
+                    const applicationsSnapshot = await getDocs(applicationsRef);
+                    
+                    console.log('📝 Applications snapshot size:', applicationsSnapshot.size);
+                    
+                    const applications = [];
+                    applicationsSnapshot.forEach(doc => {
+                        const data = doc.data();
+                        console.log('📝 Application data:', data);
+                        applications.push({ id: doc.id, ...data });
+                    });
+                    
+                    // Sort by application date (newest first)
+                    applications.sort((a, b) => {
+                        const aTime = a.applicationDate?.toDate() || new Date(0);
+                        const bTime = b.applicationDate?.toDate() || new Date(0);
+                        return bTime - aTime;
+                    });
+                    
+                    // Store applications globally
+                    window.allApplications = applications;
+                    
+                    console.log('📝 Stored applications:', window.allApplications);
+                    
+                    // Display applications
+                    displayApplications(applications);
+                    
+                    // Update applications statistics
+                    updateApplicationsStatistics(applications);
+                    
+                    console.log('✅ Applications loaded successfully:', applications.length);
+                    
+                } catch (error) {
+                    console.error('❌ Error loading applications:', error);
+                    document.getElementById('applicationsList').innerHTML = 
+                        '<tr><td colspan="7" style="text-align: center; padding: 2rem; color: var(--error);">Error loading applications</td></tr>';
+                }
+            }
+
+            // Display applications in table
+            function displayApplications(applications) {
+                console.log('📝 Displaying applications:', applications);
+                const tbody = document.getElementById('applicationsList');
+                const countElement = document.getElementById('applicationsCount');
+                
+                console.log('📝 Tbody element:', tbody);
+                console.log('📝 Count element:', countElement);
+                
+                if (!tbody) {
+                    console.error('❌ applicationsList tbody not found');
+                    return;
+                }
+                
+                // Update applications count
+                if (countElement) {
+                    countElement.textContent = `${applications.length} applications`;
+                }
+                
+                if (applications.length === 0) {
+                    console.log('📝 No applications to display');
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem; color: var(--gray-500);">No applications found</td></tr>';
+                    return;
+                }
+                
+                tbody.innerHTML = applications.map(application => {
+                    const date = application.applicationDate ? 
+                        new Date(application.applicationDate.seconds * 1000).toLocaleDateString() : 
+                        'N/A';
+                    const societyName = societies[application.selectedSociety]?.name || application.selectedSociety;
+                    const status = application.status || 'Applied';
+                    
+                    return `
+                        <tr>
+                            <td>${application.applicantName}</td>
+                            <td>${application.email}</td>
+                            <td>${application.phone}</td>
+                            <td>${societyName}</td>
+                            <td>${date}</td>
+                            <td>
+                                <select class="status-select" onchange="updateApplicationStatus('${application.id}', this.value)">
+                                    <option value="Applied" ${status === 'Applied' ? 'selected' : ''}>Applied</option>
+                                    <option value="Pending" ${status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                    <option value="Shortlisted" ${status === 'Shortlisted' ? 'selected' : ''}>Shortlisted</option>
+                                    <option value="Appointed" ${status === 'Appointed' ? 'selected' : ''}>Appointed</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button class="view-application-btn" onclick="viewApplication('${application.id}')">
+                                    View Details
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            // Update applications statistics
+            function updateApplicationsStatistics(applications) {
+                const totalApplications = applications.length;
+                const pendingApplications = applications.filter(app => app.status === 'pending' || !app.status).length;
+                
+                document.getElementById('totalApplications').textContent = totalApplications;
+                document.getElementById('pendingApplications').textContent = pendingApplications;
+            }
+
+            // View application details
+            window.viewApplication = function(applicationId) {
+                const application = window.allApplications.find(app => app.id === applicationId);
+                if (!application) return;
+                
+                const societyName = societies[application.selectedSociety]?.name || application.selectedSociety;
+                const date = application.applicationDate ? 
+                    new Date(application.applicationDate.seconds * 1000).toLocaleDateString() : 
+                    'N/A';
+                
+                const modal = document.createElement('div');
+                modal.className = 'application-modal';
+                modal.innerHTML = `
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>Application Details</h2>
+                            <button class="close-modal" id="closeModalBtn">×</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="application-details">
+                                <div class="detail-group">
+                                    <h3>Personal Information</h3>
+                                    <p><strong>Name:</strong> ${application.applicantName}</p>
+                                    <p><strong>Email:</strong> ${application.email}</p>
+                                    <p><strong>Phone:</strong> ${application.phone}</p>
+                                </div>
+                                <div class="detail-group">
+                                    <h3>Application Details</h3>
+                                    <p><strong>Society:</strong> ${societyName}</p>
+                                    <p><strong>Application Date:</strong> ${date}</p>
+                                    <p><strong>Status:</strong> <span class="status-badge status-${application.status || 'pending'}">${application.status || 'pending'}</span></p>
+                                </div>
+                                <div class="detail-group">
+                                    <h3>Experience & Vision</h3>
+                                    <div class="experience-message">
+                                        ${application.experienceMessage}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                
+                // Add close button event listener
+                const closeBtn = modal.querySelector('#closeModalBtn');
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', function() {
+                        modal.remove();
+                    });
+                }
+                
+                // Add click outside to close
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        modal.remove();
+                    }
+                });
+            };
+
+            // Update statistics
+            async function updateStatistics() {
+                try {
+                    // Get total registrations
+                    const registrationsRef = collection(db, 'registrations');
+                    const registrationsSnapshot = await getDocs(registrationsRef);
+                    const totalRegistrations = registrationsSnapshot.size;
+                    
+                    // Update UI
+                    document.getElementById('totalRegistrations').textContent = totalRegistrations;
+                    
+                } catch (error) {
+                    console.error('Error updating statistics:', error);
+                }
+            }
+
+            // Test connection functionality removed
+
+            // Logout functionality
+            logoutButton.addEventListener('click', async function() {
+                try {
+                    await signOut(auth);
+                    // Redirect will be handled by auth state change
+                } catch (error) {
+                    console.error('Logout error:', error);
+                    alert('Logout failed. Please try again.');
+                }
+            });
+
+            // Authentication state management
+            onAuthStateChanged(auth, async (user) => {
+                console.log('🔐 Auth state changed:', user ? "User logged in" : "User logged out");
+                
+                if (user) {
+                    console.log('✅ User is signed in:', {
+                        uid: user.uid,
+                        email: user.email,
+                        emailVerified: user.emailVerified
+                    });
+                    
+                    // Update welcome text
+                    if (welcomeText) {
+                        welcomeText.textContent = `Welcome, ${user.email}`;
+                    }
+                    
+                    // Load dashboard data
+                    await loadDashboardData();
+                    
+                } else {
+                    console.log('❌ User is signed out, redirecting to login...');
+                    // User is signed out, redirect to login
+                    window.location.href = 'login.html';
+                }
+            });
+
+            // Export functionality
+            // PDF Export Function
+            function exportToPDF(data, headers, fileName) {
+                try {
+                    const { jsPDF } = window.jspdf;
+                    const doc = new jsPDF();
+                    
+                    // Add title
+                    doc.setFontSize(20);
+                    doc.setTextColor(99, 102, 241);
+                    doc.text('VST Cultural Club - Member Data', 20, 20);
+                    
+                    // Add subtitle
+                    doc.setFontSize(12);
+                    doc.setTextColor(100, 100, 100);
+                    doc.text(`Generated on: ${new Date().toLocaleDateString()}`, 20, 30);
+                    doc.text(`Total Members: ${data.length}`, 20, 37);
+                    
+                    // Prepare table data
+                    const tableData = data.map(registration => {
+                        const row = [];
+                        if (headers.includes('Name')) row.push(`${registration.firstName} ${registration.lastName}`);
+                        if (headers.includes('Email')) row.push(registration.email);
+                        if (headers.includes('Phone')) row.push(registration.phone);
+                        if (headers.includes('Societies')) {
+                            const societyDisplayNames = {
+                                'DanceSociety': 'Rhythmix',
+                                'MusicSociety': 'Vibraag',
+                                'MediaAndEditing': 'CINEVERSE',
+                                'ArtAndLiterature': 'Canvasion',
+                                'FilmAndMedia': 'WORDSMITHS',
+                                'Debate': 'Thinkspire'
+                            };
+                            const displaySocieties = registration.societies ? 
+                                registration.societies.map(society => societyDisplayNames[society] || society).join(', ') : 'N/A';
+                            row.push(displaySocieties);
+                        }
+                        if (headers.includes('Registration Date')) {
+                            const date = registration.timestamp ? 
+                                new Date(registration.timestamp.seconds * 1000).toLocaleDateString() : 
+                                'N/A';
+                            row.push(date);
+                        }
+                        return row;
+                    });
+                    
+                    // Add table
+                    doc.autoTable({
+                        head: [headers],
+                        body: tableData,
+                        startY: 50,
+                        styles: {
+                            fontSize: 8,
+                            cellPadding: 3,
+                        },
+                        headStyles: {
+                            fillColor: [99, 102, 241],
+                            textColor: [255, 255, 255],
+                            fontStyle: 'bold'
+                        },
+                        alternateRowStyles: {
+                            fillColor: [248, 250, 252]
+                        },
+                        columnStyles: {
+                            0: { cellWidth: 30 },
+                            1: { cellWidth: 40 },
+                            2: { cellWidth: 25 },
+                            3: { cellWidth: 50 },
+                            4: { cellWidth: 25 }
+                        }
+                    });
+                    
+                    // Add footer
+                    const pageCount = doc.internal.getNumberOfPages();
+                    for (let i = 1; i <= pageCount; i++) {
+                        doc.setPage(i);
+                        doc.setFontSize(8);
+                        doc.setTextColor(150, 150, 150);
+                        doc.text(`Page ${i} of ${pageCount}`, doc.internal.pageSize.width - 30, doc.internal.pageSize.height - 10);
+                    }
+                    
+                    // Save the PDF
+                    doc.save(`${fileName}_${new Date().toISOString().split('T')[0]}.pdf`);
+                    
+                } catch (error) {
+                    console.error('PDF Export Error:', error);
+                    alert('Error generating PDF. Please try again.');
+                }
+            }
+
+            function exportData() {
+                const format = document.getElementById('membersExportFormat').value;
+                const includeName = document.getElementById('includeName').checked;
+                const includeEmail = document.getElementById('includeEmail').checked;
+                const includePhone = document.getElementById('includePhone').checked;
+                const includeSocieties = document.getElementById('includeSocieties').checked;
+                const includeTimestamp = document.getElementById('includeTimestamp').checked;
+                
+                // Get selected societies
+                const selectedSocieties = Array.from(document.querySelectorAll('input[name="societyFilter"]:checked')).map(cb => cb.value);
+                
+                if (!window.allRegistrations || window.allRegistrations.length === 0) {
+                    alert('No data to export. Please wait for data to load.');
+                    return;
+                }
+                
+                // Filter data based on society selection
+                let dataToExport = window.allRegistrations;
+                
+                if (selectedSocieties.length > 0 && selectedSocieties.length < 6) {
+                    const societyMapping = {
+                        'dance': 'DanceSociety',
+                        'music': 'MusicSociety', 
+                        'media': 'MediaAndEditing',
+                        'art': 'ArtAndLiterature',
+                        'film': 'FilmAndMedia',
+                        'debate': 'Debate'
+                    };
+                    
+                    const targetSocieties = selectedSocieties.map(society => societyMapping[society]);
+                    dataToExport = window.allRegistrations.filter(registration => 
+                        registration.societies && registration.societies.some(society => targetSocieties.includes(society))
+                    );
+                }
+                
+                if (dataToExport.length === 0) {
+                    alert(`No members found for the selected society.`);
+                    return;
+                }
+                
+                // Ask admin for export format
+                const exportFormat = confirm('Export Format:\n\nOK = Separate tables for each society\nCancel = Single table with all data');
+                
+                switch (format) {
+                    case 'csv':
+                        if (exportFormat) {
+                            exportMembersBySocietyCSV(dataToExport, selectedSocieties, includeName, includeEmail, includePhone, includeSocieties, includeTimestamp);
+                        } else {
+                            exportMembersSingleTableCSV(dataToExport, selectedSocieties, includeName, includeEmail, includePhone, includeSocieties, includeTimestamp);
+                        }
+                        break;
+                    case 'pdf':
+                        exportMembersPDF(dataToExport, selectedSocieties, exportFormat, includeName, includeEmail, includePhone, includeSocieties, includeTimestamp);
+                        break;
+                    case 'excel':
+                        exportMembersExcel(dataToExport, selectedSocieties, exportFormat, includeName, includeEmail, includePhone, includeSocieties, includeTimestamp);
+                        break;
+                    default:
+                        alert('Unsupported export format');
+                }
+            }
+
+            // Enhanced Members Export Functions
+            function exportMembersBySocietyCSV(registrations, selectedSocieties, includeName, includeEmail, includePhone, includeSocieties, includeTimestamp) {
+                // Group registrations by society
+                const groupedBySociety = {};
+                registrations.forEach(registration => {
+                    if (registration.societies) {
+                        registration.societies.forEach(societyId => {
+                            if (!groupedBySociety[societyId]) {
+                                groupedBySociety[societyId] = [];
+                            }
+                            groupedBySociety[societyId].push(registration);
+                        });
+                    }
+                });
+
+                let csvContent = 'VST Cultural Club - Members Export Report\n';
+                csvContent += 'Generated on: ' + new Date().toLocaleString() + '\n';
+                csvContent += 'Total Members: ' + registrations.length + '\n\n';
+
+                const societyNames = {
+                    'DanceSociety': 'Rhythmix',
+                    'MusicSociety': 'Vibraag', 
+                    'MediaAndEditing': 'CINEVERSE',
+                    'ArtAndLiterature': 'Canvasion',
+                    'FilmAndMedia': 'WORDSMITHS',
+                    'Debate': 'Thinkspire'
+                };
+
+                // Create separate table for each society
+                Object.keys(groupedBySociety).forEach(societyId => {
+                    const societyMembers = groupedBySociety[societyId];
+                    const societyName = societyNames[societyId] || societyId;
+                    
+                    csvContent += `\n=== ${societyName} Society Members ===\n`;
+                    
+                    // Add headers based on selected fields
+                    const headers = [];
+                if (includeName) headers.push('Name');
+                if (includeEmail) headers.push('Email');
+                if (includePhone) headers.push('Phone');
+                if (includeSocieties) headers.push('Societies');
+                if (includeTimestamp) headers.push('Registration Date');
+                    csvContent += headers.join(',') + '\n';
+                    
+                    // Add members
+                    societyMembers.forEach(registration => {
+                        const row = [];
+                        if (includeName) row.push(`"${registration.firstName} ${registration.lastName}"`);
+                        if (includeEmail) row.push(`"${registration.email}"`);
+                        if (includePhone) row.push(`"${registration.phone}"`);
+                        if (includeSocieties) {
+                            const societyDisplayNames = {
+                                'DanceSociety': 'Rhythmix',
+                                'MusicSociety': 'Vibraag',
+                                'MediaAndEditing': 'CINEVERSE',
+                                'ArtAndLiterature': 'Canvasion',
+                                'FilmAndMedia': 'WORDSMITHS',
+                                'Debate': 'Thinkspire'
+                            };
+                            const displaySocieties = registration.societies ? 
+                                registration.societies.map(society => societyDisplayNames[society] || society).join(', ') : 'N/A';
+                            row.push(`"${displaySocieties}"`);
+                        }
+                        if (includeTimestamp) {
+                            const date = registration.timestamp ? 
+                                new Date(registration.timestamp.seconds * 1000).toLocaleDateString() : 
+                                'N/A';
+                            row.push(`"${date}"`);
+                        }
+                        csvContent += row.join(',') + '\n';
+                    });
+                    
+                    csvContent += '\n';
+                });
+
+                const fileName = selectedSocieties.length === 0 ? 
+                    'cultural_club_all_societies_members' : 
+                    `cultural_club_${selectedSocieties.length}_societies_members`;
+                
+                downloadMembersCSV(csvContent, fileName);
+            }
+
+            function exportMembersSingleTableCSV(registrations, selectedSocieties, includeName, includeEmail, includePhone, includeSocieties, includeTimestamp) {
+                let csvContent = '';
+                
+                // Add headers based on selected fields
+                const headers = [];
+                if (includeName) headers.push('Name');
+                if (includeEmail) headers.push('Email');
+                if (includePhone) headers.push('Phone');
+                if (includeSocieties) headers.push('Societies');
+                if (includeTimestamp) headers.push('Registration Date');
+                csvContent += headers.join(',') + '\n';
+                
+                // Add members
+                registrations.forEach(registration => {
+                    const row = [];
+                    if (includeName) row.push(`"${registration.firstName} ${registration.lastName}"`);
+                    if (includeEmail) row.push(`"${registration.email}"`);
+                    if (includePhone) row.push(`"${registration.phone}"`);
+                    if (includeSocieties) {
+                        const societyDisplayNames = {
+                            'DanceSociety': 'Rhythmix',
+                            'MusicSociety': 'Vibraag',
+                            'MediaAndEditing': 'CINEVERSE',
+                            'ArtAndLiterature': 'Canvasion',
+                            'FilmAndMedia': 'WORDSMITHS',
+                            'Debate': 'Thinkspire'
+                        };
+                        const displaySocieties = registration.societies ? 
+                            registration.societies.map(society => societyDisplayNames[society] || society).join(', ') : 'N/A';
+                        row.push(`"${displaySocieties}"`);
+                    }
+                    if (includeTimestamp) {
+                        const date = registration.timestamp ? 
+                            new Date(registration.timestamp.seconds * 1000).toLocaleDateString() : 
+                            'N/A';
+                        row.push(`"${date}"`);
+                    }
+                    csvContent += row.join(',') + '\n';
+                });
+                
+                const fileName = selectedSocieties.length === 0 ? 
+                    'cultural_club_all_members' : 
+                    `cultural_club_${selectedSocieties.length}_societies_members`;
+                
+                downloadMembersCSV(csvContent, fileName);
+            }
+
+            function downloadMembersCSV(content, fileName) {
+                const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+                    const link = document.createElement('a');
+                    const url = URL.createObjectURL(blob);
+                    link.setAttribute('href', url);
+                    link.setAttribute('download', `${fileName}_${new Date().toISOString().split('T')[0]}.csv`);
+                    link.style.visibility = 'hidden';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                
+                console.log('✅ Members exported successfully');
+            }
+
+            // PDF Export Function for Members
+            function exportMembersPDF(registrations, selectedSocieties, separateTables, includeName, includeEmail, includePhone, includeSocieties, includeTimestamp) {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                
+                // Set up professional styling
+                const primaryColor = [168, 85, 247]; // Purple
+                const secondaryColor = [236, 72, 153]; // Pink
+                const darkGray = [31, 41, 55];
+                const lightGray = [107, 114, 128];
+                
+                const societyNames = {
+                    'DanceSociety': 'Rhythmix',
+                    'MusicSociety': 'Vibraag', 
+                    'MediaAndEditing': 'CINEVERSE',
+                    'ArtAndLiterature': 'Canvasion',
+                    'FilmAndMedia': 'WORDSMITHS',
+                    'Debate': 'Thinkspire'
+                };
+
+                // Add professional header
+                function addHeader() {
+                    // Title
+                    doc.setFontSize(24);
+                    doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+                    doc.setFont(undefined, 'bold');
+                    doc.text('VST Cultural Club', 20, 30);
+                    
+                    // Subtitle
+                    doc.setFontSize(16);
+                    doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
+                    doc.setFont(undefined, 'normal');
+                    doc.text('Members Export Report', 20, 40);
+                    
+                    // Date and stats
+                    doc.setFontSize(10);
+                    doc.setTextColor(lightGray[0], lightGray[1], lightGray[2]);
+                    doc.text(`Generated on: ${new Date().toLocaleString()}`, 20, 50);
+                    doc.text(`Total Members: ${registrations.length}`, 20, 55);
+                    
+                    // Add decorative line
+                    doc.setDrawColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+                    doc.setLineWidth(2);
+                    doc.line(20, 60, 190, 60);
+                    
+                    return 70; // Return Y position for content
+                }
+
+                // Add professional table function
+                function addProfessionalTable(data, headers, startY, title) {
+                    let yPos = startY;
+                    
+                    // Add section title
+                    doc.setFontSize(14);
+                    doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+                    doc.setFont(undefined, 'bold');
+                    doc.text(title, 20, yPos);
+                    yPos += 10;
+                    
+                    // Dynamic column widths based on content type
+                    const getColumnWidth = (header) => {
+                        const widthMap = {
+                            'Name': 35,
+                            'Email': 50,
+                            'Phone': 25,
+                            'Societies': 40,
+                            'Registration Date': 20,
+                            'Society': 30,
+                            'Application Date': 20,
+                            'Status': 20,
+                            'Experience': 60
+                        };
+                        return widthMap[header] || 30;
+                    };
+                    
+                    const tableWidth = 170;
+                    const rowHeight = 8;
+                    const startX = 20;
+                    
+                    // Calculate column positions
+                    const columns = [];
+                    let currentX = startX;
+                    headers.forEach(header => {
+                        const width = getColumnWidth(header);
+                        columns.push({ header, width, x: currentX });
+                        currentX += width;
+                    });
+                    
+                    // Header background
+                    doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+                    doc.rect(20, yPos - 2, tableWidth, rowHeight + 4, 'F');
+                    
+                    // Header text
+                    doc.setTextColor(255, 255, 255);
+                    doc.setFontSize(10);
+                    doc.setFont(undefined, 'bold');
+                    
+                    columns.forEach(col => {
+                        doc.text(col.header, col.x + 2, yPos + 3);
+                    });
+                    
+                    yPos += rowHeight + 6;
+                    
+                    // Table rows
+                    doc.setTextColor(darkGray[0], darkGray[1], darkGray[2]);
+                    doc.setFont(undefined, 'normal');
+                    
+                    data.forEach((row, rowIndex) => {
+                        // Alternate row colors
+                        if (rowIndex % 2 === 0) {
+                            doc.setFillColor(248, 250, 252);
+                            doc.rect(20, yPos - 2, tableWidth, rowHeight, 'F');
+                        }
+                        
+                        // Draw row data with text truncation
+                        columns.forEach((col, colIndex) => {
+                            const cellValue = row[col.header] || '';
+                            let displayText = cellValue.toString();
+                            
+                            // Truncate text based on column width
+                            const maxChars = Math.floor(col.width / 2.5); // Approximate chars per unit
+                            if (displayText.length > maxChars) {
+                                displayText = displayText.substring(0, maxChars - 3) + '...';
+                            }
+                            
+                            doc.text(displayText, col.x + 2, yPos + 3);
+                        });
+                        
+                        yPos += rowHeight;
+                        
+                        // Check if we need a new page
+                        if (yPos > 280) {
+                            doc.addPage();
+                            yPos = 20;
+                            
+                            // Redraw header on new page
+                            doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+                            doc.rect(20, yPos - 2, tableWidth, rowHeight + 4, 'F');
+                            
+                            doc.setTextColor(255, 255, 255);
+                            doc.setFontSize(10);
+                            doc.setFont(undefined, 'bold');
+                            
+                            columns.forEach(col => {
+                                doc.text(col.header, col.x + 2, yPos + 3);
+                            });
+                            
+                            yPos += rowHeight + 6;
+                        }
+                    });
+                    
+                    return yPos + 15;
+                }
+
+                if (separateTables) {
+                    // Group by society
+                    const groupedBySociety = {};
+                    registrations.forEach(registration => {
+                        if (registration.societies) {
+                            registration.societies.forEach(societyId => {
+                                if (!groupedBySociety[societyId]) {
+                                    groupedBySociety[societyId] = [];
+                                }
+                                groupedBySociety[societyId].push(registration);
+                            });
+                        }
+                    });
+
+                    let yPosition = addHeader();
+                    
+                    Object.keys(groupedBySociety).forEach(societyId => {
+                        const societyMembers = groupedBySociety[societyId];
+                        const societyName = societyNames[societyId] || societyId;
+                        
+                        // Prepare data for table
+                        const tableData = societyMembers.map(member => {
+                            const row = {};
+                            if (includeName) row['Name'] = `${member.firstName || ''} ${member.lastName || ''}`.trim();
+                            if (includeEmail) row['Email'] = member.email || '';
+                            if (includePhone) row['Phone'] = member.phone || '';
+                            if (includeSocieties) row['Societies'] = member.societies ? member.societies.join(', ') : '';
+                            if (includeTimestamp) row['Registration Date'] = member.timestamp ? new Date(member.timestamp.seconds * 1000).toLocaleDateString() : '';
+                            return row;
+                        });
+                        
+                        const headers = [];
+                        if (includeName) headers.push('Name');
+                        if (includeEmail) headers.push('Email');
+                        if (includePhone) headers.push('Phone');
+                        if (includeSocieties) headers.push('Societies');
+                        if (includeTimestamp) headers.push('Registration Date');
+                        
+                        yPosition = addProfessionalTable(tableData, headers, yPosition, `${societyName} Society (${societyMembers.length} members)`);
+                        yPosition += 10;
+                    });
+                } else {
+                    // Single table for all members
+                    let yPosition = addHeader();
+                    
+                    // Prepare data for single table
+                    const tableData = registrations.map(member => {
+                        const row = {};
+                        if (includeName) row['Name'] = `${member.firstName || ''} ${member.lastName || ''}`.trim();
+                        if (includeEmail) row['Email'] = member.email || '';
+                        if (includePhone) row['Phone'] = member.phone || '';
+                        if (includeSocieties) row['Societies'] = member.societies ? member.societies.join(', ') : '';
+                        if (includeTimestamp) row['Registration Date'] = member.timestamp ? new Date(member.timestamp.seconds * 1000).toLocaleDateString() : '';
+                        return row;
+                    });
+                    
+                    const headers = [];
+                    if (includeName) headers.push('Name');
+                    if (includeEmail) headers.push('Email');
+                    if (includePhone) headers.push('Phone');
+                    if (includeSocieties) headers.push('Societies');
+                    if (includeTimestamp) headers.push('Registration Date');
+                    
+                    addProfessionalTable(tableData, headers, yPosition, `All Members (${registrations.length} total)`);
+                }
+                
+                const fileName = `cultural_club_members_${new Date().toISOString().split('T')[0]}.pdf`;
+                doc.save(fileName);
+                console.log('✅ Members PDF exported successfully');
+            }
+
+            // Excel Export Function for Members (CSV with Excel extension)
+            function exportMembersExcel(registrations, selectedSocieties, separateTables, includeName, includeEmail, includePhone, includeSocieties, includeTimestamp) {
+                if (separateTables) {
+                    exportMembersBySocietyCSV(registrations, selectedSocieties, includeName, includeEmail, includePhone, includeSocieties, includeTimestamp);
+                } else {
+                    exportMembersSingleTableCSV(registrations, selectedSocieties, includeName, includeEmail, includePhone, includeSocieties, includeTimestamp);
+                }
+                console.log('✅ Members Excel-compatible CSV exported successfully');
+            }
+            
+            // Display all registrations in table format
+            function displayAllRegistrationsTable(registrations) {
+                console.log('🔐 Displaying registrations table:', registrations.length, 'registrations');
+                const tbody = document.getElementById('allRegistrations');
+                const countElement = document.getElementById('allRegistrationsCount');
+                
+                if (!tbody) {
+                    console.error('❌ allRegistrations tbody not found');
+                    return;
+                }
+                
+                // Update registration count display
+                if (countElement) {
+                    countElement.textContent = `${registrations.length} registrations`;
+                }
+                
+                if (registrations.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 2rem; color: var(--gray-500);">No registrations found</td></tr>';
+                    return;
+                }
+                
+                tbody.innerHTML = registrations.map(registration => {
+                    const date = registration.timestamp ? 
+                        new Date(registration.timestamp.seconds * 1000).toLocaleDateString() : 
+                        'N/A';
+                    const societies = registration.societies ? registration.societies.join(', ') : 'N/A';
+                    
+                    return `
+                        <tr>
+                            <td>${registration.firstName} ${registration.lastName}</td>
+                            <td>${registration.email}</td>
+                            <td>${registration.phone}</td>
+                            <td>${societies}</td>
+                            <td>${date}</td>
+                        </tr>
+                    `;
+                }).join('');
+                console.log('✅ Registrations table updated with', registrations.length, 'registrations');
+            }
+            
+            // Display society members in table format
+            function displaySocietyMembersTable(societyId, members) {
+                console.log(`🔐 Displaying ${societyId} members:`, members.length, 'members');
+                
+                // Get the correct element ID based on society mapping
+                const societyMapping = {
+                    'DanceSociety': 'dance',
+                    'MusicSociety': 'music', 
+                    'MediaAndEditing': 'media',
+                    'ArtAndLiterature': 'art',
+                    'FilmAndMedia': 'film',
+                    'Debate': 'debate'
+                };
+                
+                const elementId = societyMapping[societyId] || societyId.toLowerCase();
+                const tbody = document.getElementById(`${elementId}Members`);
+                const countElement = document.getElementById(`${elementId}Count`);
+                
+                if (!tbody) {
+                    console.error(`❌ ${elementId}Members tbody not found`);
+                    return;
+                }
+                
+                // Update member count display
+                if (countElement) {
+                    countElement.textContent = `${members.length} members`;
+                }
+                
+                if (members.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 2rem; color: var(--gray-500);">No members found</td></tr>';
+                    return;
+                }
+                
+                tbody.innerHTML = members.map(member => {
+                    const date = member.timestamp ? 
+                        new Date(member.timestamp.seconds * 1000).toLocaleDateString() : 
+                        'N/A';
+                    
+                    return `
+                        <tr>
+                            <td>${member.firstName} ${member.lastName}</td>
+                            <td>${member.email}</td>
+                            <td>${member.phone}</td>
+                            <td>${date}</td>
+                        </tr>
+                    `;
+                }).join('');
+                console.log(`✅ ${elementId} members table updated with ${members.length} members`);
+            }
+            
+            // Add export button event listener
+            const exportButton = document.getElementById('exportData');
+            if (exportButton) {
+                exportButton.addEventListener('click', exportData);
+            }
+
+            // Add applications export button event listener
+            const exportApplicationsButton = document.getElementById('exportApplications');
+            if (exportApplicationsButton) {
+                exportApplicationsButton.addEventListener('click', () => {
+                    const format = document.getElementById('applicationsExportFormat').value;
+                    exportApplicationsData(format.toUpperCase());
+                });
+            }
+            
+            // Filter and sort applications
+            const societyFilter = document.getElementById('societyFilter');
+            const statusFilter = document.getElementById('statusFilter');
+            const sortBy = document.getElementById('sortBy');
+            
+            [societyFilter, statusFilter, sortBy].forEach(element => {
+                if (element) {
+                    element.addEventListener('change', applyFiltersAndSort);
+                }
+            });
+            
+            // Add "Select All Societies" functionality
+            const selectAllCheckbox = document.getElementById('selectAllSocieties');
+            const societyCheckboxes = document.querySelectorAll('input[name="societyFilter"]');
+            
+            if (selectAllCheckbox) {
+                selectAllCheckbox.addEventListener('change', function() {
+                    societyCheckboxes.forEach(checkbox => {
+                        checkbox.checked = this.checked;
+                    });
+                });
+            }
+            
+            // Update "Select All" when individual checkboxes change
+            societyCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const allChecked = Array.from(societyCheckboxes).every(cb => cb.checked);
+                    const noneChecked = Array.from(societyCheckboxes).every(cb => !cb.checked);
+                    
+                    if (allChecked) {
+                        selectAllCheckbox.checked = true;
+                        selectAllCheckbox.indeterminate = false;
+                    } else if (noneChecked) {
+                        selectAllCheckbox.checked = false;
+                        selectAllCheckbox.indeterminate = false;
+                    } else {
+                        selectAllCheckbox.checked = false;
+                        selectAllCheckbox.indeterminate = true;
+                    }
+                });
+            });
+
+            // Apply filters and sort applications
+            function applyFiltersAndSort() {
+                if (!window.allApplications) return;
+                
+                let filteredApplications = [...window.allApplications];
+                
+                // Apply society filter
+                const societyFilter = document.getElementById('societyFilter').value;
+                if (societyFilter !== 'all') {
+                    filteredApplications = filteredApplications.filter(app => app.selectedSociety === societyFilter);
+                }
+                
+                // Apply status filter
+                const statusFilter = document.getElementById('statusFilter').value;
+                if (statusFilter !== 'all') {
+                    filteredApplications = filteredApplications.filter(app => (app.status || 'Applied') === statusFilter);
+                }
+                
+                // Apply sorting
+                const sortBy = document.getElementById('sortBy').value;
+                filteredApplications.sort((a, b) => {
+                    switch (sortBy) {
+                        case 'name':
+                            return a.applicantName.localeCompare(b.applicantName);
+                        case 'society':
+                            const societyA = societies[a.selectedSociety]?.name || a.selectedSociety;
+                            const societyB = societies[b.selectedSociety]?.name || b.selectedSociety;
+                            return societyA.localeCompare(societyB);
+                        case 'status':
+                            const statusA = a.status || 'Applied';
+                            const statusB = b.status || 'Applied';
+                            return statusA.localeCompare(statusB);
+                        case 'date':
+                        default:
+                            const dateA = a.applicationDate ? new Date(a.applicationDate.seconds * 1000) : new Date(0);
+                            const dateB = b.applicationDate ? new Date(b.applicationDate.seconds * 1000) : new Date(0);
+                            return dateB - dateA; // Newest first
+                    }
+                });
+                
+                // Update display
+                displayApplications(filteredApplications);
+                updateApplicationsStatistics(filteredApplications);
+            }
+
+            // Export applications data
+            function exportApplicationsData(format = 'CSV') {
+                if (!window.allApplications || window.allApplications.length === 0) {
+                    alert('No applications to export. Please wait for data to load.');
+                    return;
+                }
+                
+                // Get filtered and sorted applications
+                let applications = [...window.allApplications];
+                
+                // Apply current filters
+                const societyFilter = document.getElementById('societyFilter').value;
+                const statusFilter = document.getElementById('statusFilter').value;
+                
+                if (societyFilter !== 'all') {
+                    applications = applications.filter(app => app.selectedSociety === societyFilter);
+                }
+                
+                if (statusFilter !== 'all') {
+                    applications = applications.filter(app => (app.status || 'Applied') === statusFilter);
+                }
+                
+                if (applications.length === 0) {
+                    alert('No applications found with the current filters.');
+                    return;
+                }
+                
+                // Ask admin for export format
+                const exportFormat = confirm('Export Format:\n\nOK = Separate tables for each society\nCancel = Single table with all data');
+                
+                switch (format) {
+                    case 'CSV':
+                        if (exportFormat) {
+                            exportApplicationsBySocietyCSV(applications, societyFilter);
+                        } else {
+                            exportApplicationsSingleTableCSV(applications, societyFilter);
+                        }
+                        break;
+                    case 'PDF':
+                        exportApplicationsPDF(applications, exportFormat);
+                        break;
+                    case 'Excel':
+                        exportApplicationsExcel(applications, exportFormat);
+                        break;
+                    default:
+                        alert('Unsupported export format');
+                }
+            }
+
+            // CSV Export Functions
+            function exportApplicationsBySocietyCSV(applications, filter) {
+                // Group applications by society
+                const groupedBySociety = {};
+                applications.forEach(app => {
+                    const societyId = app.selectedSociety;
+                    if (!groupedBySociety[societyId]) {
+                        groupedBySociety[societyId] = [];
+                    }
+                    groupedBySociety[societyId].push(app);
+                });
+
+                let csvContent = 'VST Cultural Club - Applications Export Report\n';
+                csvContent += 'Generated on: ' + new Date().toLocaleString() + '\n';
+                csvContent += 'Total Applications: ' + applications.length + '\n\n';
+
+                const societyNames = {
+                    'DanceSociety': 'Rhythmix',
+                    'MusicSociety': 'Vibraag', 
+                    'MediaAndEditing': 'CINEVERSE',
+                    'ArtAndLiterature': 'Canvasion',
+                    'FilmAndMedia': 'WORDSMITHS',
+                    'Debate': 'Thinkspire'
+                };
+
+                // Create separate table for each society
+                Object.keys(groupedBySociety).forEach(societyId => {
+                    const societyApps = groupedBySociety[societyId];
+                    const societyName = societyNames[societyId] || societyId;
+                    
+                    csvContent += `\n=== ${societyName} Society Applications ===\n`;
+                    csvContent += 'Name,Email,Phone,Application Date,Status,Experience Message\n';
+                    
+                    societyApps.forEach(application => {
+                        const date = application.applicationDate ? 
+                            new Date(application.applicationDate.seconds * 1000).toLocaleDateString() : 
+                            'N/A';
+                        const status = application.status || 'Applied';
+                        const experience = application.experienceMessage.replace(/"/g, '""');
+                        
+                        csvContent += `"${application.applicantName}","${application.email}","${application.phone}","${date}","${status}","${experience}"\n`;
+                    });
+                    
+                    csvContent += '\n';
+                });
+
+                const fileName = filter === 'all' ? 
+                    'cultural_club_all_societies_applications' : 
+                    `cultural_club_${societyNames[filter]?.toLowerCase() || filter}_applications`;
+                
+                downloadCSV(csvContent, fileName);
+            }
+
+            function exportApplicationsSingleTableCSV(applications, filter) {
+                let csvContent = 'Society,Name,Email,Phone,Application Date,Status,Experience Message\n';
+                
+                applications.forEach(application => {
+                    const date = application.applicationDate ? 
+                        new Date(application.applicationDate.seconds * 1000).toLocaleDateString() : 
+                        'N/A';
+                    const societyName = societies[application.selectedSociety]?.name || application.selectedSociety;
+                    const status = application.status || 'Applied';
+                    const experience = application.experienceMessage.replace(/"/g, '""');
+                    
+                    csvContent += `"${societyName}","${application.applicantName}","${application.email}","${application.phone}","${date}","${status}","${experience}"\n`;
+                });
+
+                const fileName = filter === 'all' ? 
+                    'cultural_club_all_applications' : 
+                    `cultural_club_${societies[filter]?.name?.toLowerCase() || filter}_applications`;
+                
+                downloadCSV(csvContent, fileName);
+            }
+
+            function downloadCSV(content, fileName) {
+                const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                const url = URL.createObjectURL(blob);
+                link.setAttribute('href', url);
+                link.setAttribute('download', `${fileName}_${new Date().toISOString().split('T')[0]}.csv`);
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                console.log('✅ Applications exported successfully');
+            }
+
+            // PDF Export Function
+            function exportApplicationsPDF(applications, separateTables) {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                
+                // Set up professional styling
+                const primaryColor = [168, 85, 247]; // Purple
+                const secondaryColor = [236, 72, 153]; // Pink
+                const darkGray = [31, 41, 55];
+                const lightGray = [107, 114, 128];
+                
+                const societyNames = {
+                    'DanceSociety': 'Rhythmix',
+                    'MusicSociety': 'Vibraag', 
+                    'MediaAndEditing': 'CINEVERSE',
+                    'ArtAndLiterature': 'Canvasion',
+                    'FilmAndMedia': 'WORDSMITHS',
+                    'Debate': 'Thinkspire'
+                };
+
+                // Add professional header
+                function addHeader() {
+                    // Title
+                    doc.setFontSize(24);
+                    doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+                    doc.setFont(undefined, 'bold');
+                    doc.text('VST Cultural Club', 20, 30);
+                    
+                    // Subtitle
+                    doc.setFontSize(16);
+                    doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
+                    doc.setFont(undefined, 'normal');
+                    doc.text('Applications Export Report', 20, 40);
+                    
+                    // Date and stats
+                    doc.setFontSize(10);
+                    doc.setTextColor(lightGray[0], lightGray[1], lightGray[2]);
+                    doc.text(`Generated on: ${new Date().toLocaleString()}`, 20, 50);
+                    doc.text(`Total Applications: ${applications.length}`, 20, 55);
+                    
+                    // Add decorative line
+                    doc.setDrawColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+                    doc.setLineWidth(2);
+                    doc.line(20, 60, 190, 60);
+                    
+                    return 70; // Return Y position for content
+                }
+
+                // Add professional table function
+                function addProfessionalTable(data, headers, startY, title) {
+                    let yPos = startY;
+                    
+                    // Add section title
+                    doc.setFontSize(14);
+                    doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+                    doc.setFont(undefined, 'bold');
+                    doc.text(title, 20, yPos);
+                    yPos += 10;
+                    
+                    // Dynamic column widths based on content type
+                    const getColumnWidth = (header) => {
+                        const widthMap = {
+                            'Name': 35,
+                            'Email': 50,
+                            'Phone': 25,
+                            'Societies': 40,
+                            'Registration Date': 20,
+                            'Society': 30,
+                            'Application Date': 20,
+                            'Status': 20,
+                            'Experience': 60
+                        };
+                        return widthMap[header] || 30;
+                    };
+                    
+                    const tableWidth = 170;
+                    const rowHeight = 8;
+                    const startX = 20;
+                    
+                    // Calculate column positions
+                    const columns = [];
+                    let currentX = startX;
+                    headers.forEach(header => {
+                        const width = getColumnWidth(header);
+                        columns.push({ header, width, x: currentX });
+                        currentX += width;
+                    });
+                    
+                    // Header background
+                    doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+                    doc.rect(20, yPos - 2, tableWidth, rowHeight + 4, 'F');
+                    
+                    // Header text
+                    doc.setTextColor(255, 255, 255);
+                    doc.setFontSize(10);
+                    doc.setFont(undefined, 'bold');
+                    
+                    columns.forEach(col => {
+                        doc.text(col.header, col.x + 2, yPos + 3);
+                    });
+                    
+                    yPos += rowHeight + 6;
+                    
+                    // Table rows
+                    doc.setTextColor(darkGray[0], darkGray[1], darkGray[2]);
+                    doc.setFont(undefined, 'normal');
+                    
+                    data.forEach((row, rowIndex) => {
+                        // Alternate row colors
+                        if (rowIndex % 2 === 0) {
+                            doc.setFillColor(248, 250, 252);
+                            doc.rect(20, yPos - 2, tableWidth, rowHeight, 'F');
+                        }
+                        
+                        // Draw row data with text truncation
+                        columns.forEach((col, colIndex) => {
+                            const cellValue = row[col.header] || '';
+                            let displayText = cellValue.toString();
+                            
+                            // Truncate text based on column width
+                            const maxChars = Math.floor(col.width / 2.5); // Approximate chars per unit
+                            if (displayText.length > maxChars) {
+                                displayText = displayText.substring(0, maxChars - 3) + '...';
+                            }
+                            
+                            doc.text(displayText, col.x + 2, yPos + 3);
+                        });
+                        
+                        yPos += rowHeight;
+                        
+                        // Check if we need a new page
+                        if (yPos > 280) {
+                            doc.addPage();
+                            yPos = 20;
+                            
+                            // Redraw header on new page
+                            doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+                            doc.rect(20, yPos - 2, tableWidth, rowHeight + 4, 'F');
+                            
+                            doc.setTextColor(255, 255, 255);
+                            doc.setFontSize(10);
+                            doc.setFont(undefined, 'bold');
+                            
+                            columns.forEach(col => {
+                                doc.text(col.header, col.x + 2, yPos + 3);
+                            });
+                            
+                            yPos += rowHeight + 6;
+                        }
+                    });
+                    
+                    return yPos + 15;
+                }
+
+                if (separateTables) {
+                    // Group by society
+                    const groupedBySociety = {};
+                    applications.forEach(app => {
+                        const societyId = app.selectedSociety;
+                        if (!groupedBySociety[societyId]) {
+                            groupedBySociety[societyId] = [];
+                        }
+                        groupedBySociety[societyId].push(app);
+                    });
+
+                    let yPosition = addHeader();
+                    
+                    Object.keys(groupedBySociety).forEach(societyId => {
+                        const societyApps = groupedBySociety[societyId];
+                        const societyName = societyNames[societyId] || societyId;
+                        
+                        // Prepare data for table
+                        const tableData = societyApps.map(app => ({
+                            'Name': app.name || '',
+                            'Email': app.email || '',
+                            'Phone': app.phone || '',
+                            'Society': societyName,
+                            'Experience': app.experience || '',
+                            'Status': app.status || 'Applied',
+                            'Applied Date': app.timestamp ? new Date(app.timestamp).toLocaleDateString() : ''
+                        }));
+                        
+                        const headers = ['Name', 'Email', 'Phone', 'Society', 'Experience', 'Status', 'Applied Date'];
+                        
+                        yPosition = addProfessionalTable(tableData, headers, yPosition, `${societyName} Society Applications (${societyApps.length} applications)`);
+                        yPosition += 10;
+                    });
+                } else {
+                    // Single table for all applications
+                    let yPosition = addHeader();
+                    
+                    // Prepare data for single table
+                    const tableData = applications.map(app => ({
+                        'Name': app.name || '',
+                        'Email': app.email || '',
+                        'Phone': app.phone || '',
+                        'Society': societyNames[app.selectedSociety] || app.selectedSociety,
+                        'Experience': app.experience || '',
+                        'Status': app.status || 'Applied',
+                        'Applied Date': app.timestamp ? new Date(app.timestamp).toLocaleDateString() : ''
+                    }));
+                    
+                    const headers = ['Name', 'Email', 'Phone', 'Society', 'Experience', 'Status', 'Applied Date'];
+                    
+                    addProfessionalTable(tableData, headers, yPosition, `All Applications (${applications.length} total)`);
+                }
+                
+                // Add footer
+                const pageCount = doc.internal.getNumberOfPages();
+                for (let i = 1; i <= pageCount; i++) {
+                    doc.setPage(i);
+                    doc.setFontSize(8);
+                    doc.setTextColor(lightGray[0], lightGray[1], lightGray[2]);
+                    doc.text(`Page ${i} of ${pageCount}`, 20, 290);
+                    doc.text('VST Cultural Club - Applications Report', 150, 290);
+                }
+                
+                const fileName = `vst-cultural-club-applications-${new Date().toISOString().split('T')[0]}.pdf`;
+                doc.save(fileName);
+                console.log('✅ Applications PDF exported successfully');
+            }
+
+            // Excel Export Function (CSV with Excel extension)
+            function exportApplicationsExcel(applications, separateTables) {
+                if (separateTables) {
+                    exportApplicationsBySocietyCSV(applications, 'all');
+                } else {
+                    exportApplicationsSingleTableCSV(applications, 'all');
+                }
+                
+                // Note: This creates a CSV file that can be opened in Excel
+                console.log('✅ Excel-compatible CSV exported successfully');
+            }
+
+            // Update application status
+            window.updateApplicationStatus = async function(applicationId, newStatus) {
+                try {
+                    console.log(`🔄 Updating application ${applicationId} status to ${newStatus}`);
+                    
+                    const applicationRef = doc(db, 'Applications', applicationId);
+                    await updateDoc(applicationRef, {
+                        status: newStatus,
+                        statusUpdatedAt: new Date()
+                    });
+                    
+                    // Update the application in the local array
+                    if (window.allApplications) {
+                        const appIndex = window.allApplications.findIndex(app => app.id === applicationId);
+                        if (appIndex !== -1) {
+                            window.allApplications[appIndex].status = newStatus;
+                            window.allApplications[appIndex].statusUpdatedAt = new Date();
+                        }
+                    }
+                    
+                    // Refresh the applications display
+                    if (window.allApplications) {
+                        displayApplications(window.allApplications);
+                        updateApplicationsStatistics(window.allApplications);
+                    }
+                    
+                    console.log(`✅ Application status updated to ${newStatus}`);
+                    
+                } catch (error) {
+                    console.error('❌ Error updating application status:', error);
+                    alert('Failed to update application status. Please try again.');
+                }
+            };
+
+            console.log('✅ Dashboard initialized');
+        });
+    </script>
+    
+    <!-- jsPDF Library for PDF Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+</body>
+</html>
